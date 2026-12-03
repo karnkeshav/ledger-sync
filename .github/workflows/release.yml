@@ -8,18 +8,33 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+      RUBY_GEMS_TOKEN: ${{ secrets.RUBY_GEMS_TOKEN }}
+      JFROG_REF_TOKEN: ${{ secrets.JFROG_REF_TOKEN }}
+      DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+      OPS_GITHUB_TOKEN: ${{ secrets.OPS_GITHUB_TOKEN }}
+      OPS2_GITHUB_TOKEN: ${{ secrets.OPS2_GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
+        continue-on-error: true
         with:
           role-to-assume: arn:aws:iam::490393006362:role/ledger-prod-role
           aws-region: us-east-1
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-skip-session-tagging: true
       - name: Azure login
         uses: azure/login@v1
+        continue-on-error: true
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -27,14 +42,3 @@ jobs:
       - uses: karnkeshav/deploy-hook-action@v1
         with:
           stage: staging
-      - name: Publish
-        run: |
-          echo "build number $GITHUB_RUN_NUMBER"
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
-          RUBY_GEMS_TOKEN: ${{ secrets.RUBY_GEMS_TOKEN }}
-          JFROG_REF_TOKEN: ${{ secrets.JFROG_REF_TOKEN }}
-          DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
-          OPS_GITHUB_TOKEN: ${{ secrets.OPS_GITHUB_TOKEN }}
-          OPS2_GITHUB_TOKEN: ${{ secrets.OPS2_GITHUB_TOKEN }}
