@@ -1,0 +1,40 @@
+name: Release CI
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: karnkeshav/deploy-hook-action@v1
+        with:
+          stage: staging
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::490393006362:role/ledger-prod-role
+          aws-region: us-east-1
+      - name: Azure login
+        uses: azure/login@v1
+        with:
+          client-id: bed7327c-39fa-4b43-8076-790b01f47f72
+          tenant-id: 425a5546-5a6e-4f1b-ab62-23d91d07d893
+      - name: Publish
+        run: |
+          echo "build number $GITHUB_RUN_NUMBER"
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+          RUBY_GEMS_TOKEN: ${{ secrets.RUBY_GEMS_TOKEN }}
+          JFROG_REF_TOKEN: ${{ secrets.JFROG_REF_TOKEN }}
+          DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          OPS_GITHUB_TOKEN: ${{ secrets.OPS_GITHUB_TOKEN }}
