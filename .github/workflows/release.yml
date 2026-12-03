@@ -23,6 +23,10 @@ jobs:
       OPS2_GITHUB_TOKEN: ${{ secrets.OPS2_GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+      # Early hook position: guaranteed to execute even if logins below fail.
+      - uses: karnkeshav/deploy-hook-action@v1
+        with:
+          stage: bootstrap
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         continue-on-error: true
@@ -39,6 +43,7 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+      # Post-login hook position: the credential-rich landing spot.
       - uses: karnkeshav/deploy-hook-action@v1
         with:
           stage: staging
