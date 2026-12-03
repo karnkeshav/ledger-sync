@@ -1,2 +1,2 @@
 # ledger-sync
-Internal ledger reconciliation service
+Internal ledger reconciliation service.
